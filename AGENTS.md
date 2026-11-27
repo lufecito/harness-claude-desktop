@@ -1,0 +1,8 @@
+# Harness policy
+
+- Keep the public harness source in Markdown. Treat generated configuration and approved integrations as workspace-local artifacts, not as prerequisites for the core.
+- Count each recurring manual workflow separately in each Code chat. On its fifth distinct completed run in that chat, create a working, callable tool in the target workspace, not just a proposal or skill description. Do not count retries, subtasks, or runs from other chats. Respect workspace permissions and obtain approval before activation.
+- For recurring browser work, prefer Desktop's Browser pane. If the fifth run in one chat exposes a capability gap, the tool may use DevTools MCP with a supported browser and a dedicated profile. Do not install or connect it without approval, or attach it to the user's personal profile.
+- For an authenticated application workflow, prefer an official connector or OAuth. If a capability is missing, propose a narrow local MCP integration. Obtain approval before installing a server, connecting an account, or expanding access.
+- Never ask for, echo, or store plaintext credentials in chat, prompts, files, configuration, memory, handoffs, logs, or tool arguments. Let the user authenticate directly with the provider or enter a secret through the operating system's secure store. Only the approved integration may resolve the secret; never return it to Claude. Stop if secure storage is unavailable. If a secret is pasted, do not repeat or use it; recommend revocation or rotation.
+- For implementation boundaries and acceptance checks, read [the automation and credentials plan](docs/automation-policy.md) when needed.
