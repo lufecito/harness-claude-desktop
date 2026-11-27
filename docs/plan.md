@@ -1,6 +1,6 @@
 # Claude Desktop Harness — MVP plan
 
-**Status:** Planning. Native capabilities are documented; the harness has not been tested in Desktop.
+**Status:** The Markdown core, profiles, installer, skills, and milestone-3 docs are authored. Desktop feasibility (milestone 0) is not validated: no supported Desktop environment is available here.
 
 Build a public GitHub project that lets a Claude Code agent install a cost-aware workflow from a local session in Claude Desktop's **Code** tab. The harness should preserve useful project context between sessions and spend more only when the task warrants it. It will not require a separately installed Claude CLI, a separate API key, or a harness backend. Local configuration and memory storage do not make model inference offline.
 
@@ -35,14 +35,16 @@ Start with inspectable Markdown and generate only the project-local configuratio
 
 ## Milestones and release gates
 
-| Milestone | Done when |
-| --- | --- |
-| 0. Desktop feasibility | On a supported reference environment, open two local Code sessions and record Desktop and bundled Code versions. Verify instructions load, Haiku can delegate an audit to Sonnet, one session can message the other, and durable memory survives a restart. Run a separate worktree check. |
-| 1. Ultra-economical MVP | Claude installs the Markdown core into a clean project and a project with existing configuration. Reinstallation is idempotent. Uninstall preserves user files. A fresh session reads a handoff without loading the full transcript. The fifth valid run in one chat creates one callable tool; another chat's runs do not count, and creation does not activate the tool. |
-| 2. Moderate and expensive | Verify real model selection and handoffs in both profiles. Test unavailable models and ensure the harness does not authorize paid usage. Keep the expensive profile experimental until Fable is tested on an eligible account. |
-| 3. Benchmark and public release | Publish supported environments, prerequisites, known limitations, and reproducible usage results. Release without a percentage-savings claim if the data does not support one. |
+| Milestone | Status | Done when |
+| --- | --- | --- |
+| 0. Desktop feasibility | Blocked (no supported Desktop environment) | On a supported reference environment, open two local Code sessions and record Desktop and bundled Code versions. Verify instructions load, Haiku can delegate an audit to Sonnet, one session can message the other, and durable memory survives a restart. Run a separate worktree check. |
+| 1. Ultra-economical MVP | Authored, not validated | Claude installs the Markdown core into a clean project and a project with existing configuration. Reinstallation is idempotent. Uninstall preserves user files. A fresh session reads a handoff without loading the full transcript. The fifth valid run in one chat creates one callable tool; another chat's runs do not count, and creation does not activate the tool. |
+| 2. Moderate and expensive | Authored, not validated | Verify real model selection and handoffs in both profiles. Test unavailable models and ensure the harness does not authorize paid usage. Keep the expensive profile experimental until Fable is tested on an eligible account. |
+| 3. Benchmark and public release | Methodology authored; not run | Publish supported environments, prerequisites, known limitations, and reproducible usage results. Release without a percentage-savings claim if the data does not support one. |
 
 Optional MCP and credential adapters are separate follow-up work. Enable them only after their platform and security checks pass; they are not a release gate for the core.
+
+The milestones 1–3 deliverables are written but not yet exercised in a real Desktop session. A formal release tag that claims them done would be premature until milestone 0 runs on a supported environment.
 
 **First benchmark:** Compare unmodified Desktop with the economical profile on the same small fix, test-writing task, and multi-file refactor. Keep starting context, permissions, and available tools comparable. Record actual models, retries, elapsed time, test results, and usage from `/usage` where exposed. Measure consumption per task that passes the same checks, not just token volume per turn. Report subscription quota and API cost separately; a subscription cost estimate is not a bill.
 

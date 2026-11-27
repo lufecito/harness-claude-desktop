@@ -32,10 +32,18 @@ A concise sketch:
 3. Claude shows the expected file changes, then applies project-local configuration after approval.
 4. Open a fresh session and confirm the profile and main model.
 
+## Harness
+
+- [`harness/profiles/`](harness/profiles) — the three profiles: [`ultra-economical`](harness/profiles/ultra-economical.md), [`moderate`](harness/profiles/moderate.md), and [`expensive`](harness/profiles/expensive.md).
+- [`harness/install.md`](harness/install.md) — the idempotent install and uninstall procedure Claude follows.
+- [`harness/skills/`](harness/skills) — the [`handoff`](harness/skills/handoff/SKILL.md) and [`audit`](harness/skills/audit/SKILL.md) skills.
+
 ## Documentation
 
 - [`docs/plan.md`](docs/plan.md) — MVP plan, profiles, milestones, and release gates.
 - [`docs/automation-policy.md`](docs/automation-policy.md) — fifth-run tool creation, browser/app MCP triggers, and secret handling.
+- [`docs/benchmark.md`](docs/benchmark.md) — benchmark methodology.
+- [`docs/supported-environments.md`](docs/supported-environments.md) — prerequisites and known limitations.
 - [`AGENTS.md`](AGENTS.md) — the workflow policy Claude reads in a session.
 
 ## Reference environment
