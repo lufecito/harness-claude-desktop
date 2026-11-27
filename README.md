@@ -52,4 +52,4 @@ Anthropic documents a Desktop Linux beta for Ubuntu 22.04+ and Debian 12+. Devel
 
 ## License
 
-Not yet chosen. This will be selected before a public release.
+[MIT](LICENSE) © 2026 Luis Fontecilla
